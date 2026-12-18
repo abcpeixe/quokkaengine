@@ -25,15 +25,18 @@ void Editor::Draw(Viewport &viewport) {
       std::optional<std::string> result = FileDialog::SelectFolder();
       if (result.has_value()) {
         projectManager.SetProjectsFolder(*result);
+        projectManager.ParseProjects();
       }
     }; // filepicker aqui
-  } else {
+  } else if(projectManager.getCurrentProject()==std::nullopt || projectManager.GetAllProjects().empty()) {
 
     ImGui::InputText("-", projectName, sizeof(projectName));
 
     // TODO: ajustar esse input para nao criar projeto com nome vazio
     if (ImGui::Button("Create Project")) {
       projectManager.CreateProject(projectName);
+      projectManager.SaveProject();
+      currentProject = projectManager.getCurrentProject();
     };
 
     ImGui::Separator();
@@ -41,17 +44,36 @@ void Editor::Draw(Viewport &viewport) {
     for (Project project : projectManager.GetAllProjects()) {
       if (ImGui::Button(project.GetName().c_str())) {
         currentProject = project;
+        projectManager.LoadProject(project.GetId());
+
+        // std::cout << "AQUI ESTA O EDITOR ID:" << project.GetId() << "\n";
       }
 
       // TODO: Fazer essa conversao de forma mais facil ne :P
-      std::string saveText =
-          "Save Project ##" + std::to_string(project.GetId());
+      // std::string saveText =
+      //     "Save Project ##" + std::to_string(project.GetId());
 
-      if (ImGui::Button(saveText.c_str())) {
-        projectManager.SaveProject(project.GetId());
-      };
+      // if (ImGui::Button(saveText.c_str())) {
+      //   projectManager.SaveProject(project.GetId());
+      // };
 
       ImGui::Spacing();
+    }
+  } else {
+    if(ImGui::Button("Exit Project"))
+    {
+      projectManager.CleanCurrentProject();
+      currentProject = std::nullopt;
+    } if(ImGui::Button("Save Project"))
+    {
+      projectManager.SaveProject();
+    } if(ImGui::Button("Delete Project"))
+    {
+      int id = projectManager.getCurrentProject().value().GetId();
+      projectManager.DeleteProject(id);
+      // std::cout << "ID EDITOR dlte:" << id << "\n";
+      projectManager.CleanCurrentProject();
+      currentProject = std::nullopt;
     }
   }
 
