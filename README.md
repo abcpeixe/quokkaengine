@@ -1,1 +1,12 @@
 # quokkaengine
+
+# estrutura da engine:
+a engine é separada em editor(depende do imgui e da engine), runtime (executa módulos/subsistemas da engine (renderingserver, physicsserver, input, atualiza scenetree, etc), depende da engine e só conhece coisas da raylib que foram encapsuladas pela engine) e engine (usado pelo runtime, pelo editor e depende da raylib (não conhece jogo, runtime nem editor))
+runtime não deve depender do editor, para que assim um jogo compilado sozinho funcione fora do editor
+
+jogo exportado = runtime + game
+editor = editor + runtime + game
+game é um jogo real da engine e fica fora da pasta da quokkaengine
+
+# a fazer
+por enquanto implementar um sistema que lista projetos ao abrir o editor e ao abrir um projeto isso some e aparece na tela coisas do projeto em si
