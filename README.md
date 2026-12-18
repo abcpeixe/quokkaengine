@@ -17,7 +17,11 @@ usado pelo runtime, pelo editor e depende da raylib (não conhece o jogo, o runt
 runtime não deve depender do editor, para que assim um jogo compilado sozinho funcione fora do editor
 
 jogo exportado = runtime + game
+
+
 editor = editor + runtime + game
+
+
 game é um jogo real da engine e fica fora da pasta da engine
 
 # a fazer
