@@ -1,3 +1,4 @@
+#include <iostream>
 #include "editor/editor.h"
 #include "raylib.h"
 #include <raylib.h>
@@ -5,7 +6,6 @@
 
 int main() {
 
-  // setup
   InitWindow(800, 800, "quokka engine");
   SetTargetFPS(60);
   rlImGuiSetup(true);

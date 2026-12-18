@@ -8,7 +8,7 @@ using json = nlohmann::json;
 
 Project::Project(int n)
 {
-    std::string pName = "Project #" + n;
+    std::string pName = "Project #" + std::to_string(n);
     name = pName;
     fps = 60;
     SCR_WIDTH = 800;
