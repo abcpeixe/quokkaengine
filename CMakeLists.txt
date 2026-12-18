@@ -11,7 +11,7 @@ include(FetchContent)
 fetchcontent_declare(
   imgui
   GIT_REPOSITORY https://github.com/ocornut/imgui.git
-  GIT_TAG v1.93.1
+  GIT_TAG docking
   GIT_SHALLOW TRUE
 )
 
@@ -66,15 +66,15 @@ nlohmann_json::nlohmann_json
 option(ENABLE_SANITIZERS "Enable AddressSanitizer and UBSan" OFF)
 
 if(ENABLE_SANITIZERS)
-    if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
-        target_compile_options(${PROJECT_NAME} PRIVATE
+  if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(${PROJECT_NAME} PRIVATE
             -fsanitize=address,undefined
             -fno-omit-frame-pointer
             -g
         )
 
-        target_link_options(${PROJECT_NAME} PRIVATE
+    target_link_options(${PROJECT_NAME} PRIVATE
             -fsanitize=address,undefined
         )
-    endif()
+  endif()
 endif()
