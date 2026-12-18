@@ -1,18 +1,22 @@
 #include "editor/editor.h"
+#include "core/nodes/viewport.h"
 #include "editor/core/file_dialog.h"
 #include "imgui.h"
+#include "raylib.h"
+#include "rlImGui.h"
 #include <optional>
 #include <string>
 
 Editor::Editor() { projectManager = ProjectManager(); }
 
-void Editor::Draw() {
+void Editor::Draw(Viewport &viewport) {
 
-  ImGuiViewport *viewport =
+  ImGuiViewport *igViewport =
       ImGui::GetMainViewport(); // não confundir com o viewport da engine que
                                 // vai ser criado ainda
 
-  ImGui::DockSpaceOverViewport(0, ImGui::GetMainViewport());
+  ImGuiID dockId = ImGui::DockSpaceOverViewport(
+      0, ImGui::GetMainViewport(), ImGuiDockNodeFlags_PassthruCentralNode);
 
   ImGui::Begin("Projects", nullptr);
 
@@ -52,6 +56,18 @@ void Editor::Draw() {
   }
 
   ImGui::End();
+
+  ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, {0, 0});
+  ImGui::SetNextWindowDockID(dockId, ImGuiCond_FirstUseEver);
+  ImGui::Begin("Game");
+
+  ImVec2 avail = ImGui::GetContentRegionAvail();
+  if (avail.x > 0 && avail.y > 0) {
+    viewport.Resize((int)avail.x, (int)avail.y);
+    rlImGuiImageRenderTextureFit(&viewport.GetRenderTexture(), true);
+  }
+  ImGui::End();
+  ImGui::PopStyleVar();
 }
 
 Editor::~Editor() {}
