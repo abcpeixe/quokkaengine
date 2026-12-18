@@ -1,17 +1,14 @@
 #pragma once
+#include "project_manager/project.h"
+#include "project_manager/project_manager.h"
 #include <iostream>
+#include <optional>
 #include <ostream>
 #include <raylib.h>
 #include <string>
-#include <vector>
-#include "project_manager/project.h"
-#include "project_manager/project_manager.h"
-#include <optional>
-#include <cstring>
 
 class Editor {
 public:
-
   Editor();
 
   void Draw();

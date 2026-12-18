@@ -1,28 +1,32 @@
 #pragma once
-#include <iostream>
-#include <fstream>
 #include "project.h"
-#include <vector>
-#include <string>
 #include <filesystem>
+#include <fstream>
+#include <iostream>
 #include <nlohmann/json.hpp>
+#include <string>
+#include <vector>
 
 class ProjectManager {
-    public:
-        // TODO: remover esse construtor quebra galho
-        ProjectManager();
-        ~ProjectManager();
+public:
+  // TODO: remover esse construtor quebra galho
+  ProjectManager();
+  ~ProjectManager();
 
-        std::vector<Project> GetAllProjects();
-        bool CreateProject(std::string s);
-        void CreateProject();
-        void LoadProject();
-        void SaveProject(int id);
-        void DeleteProject(int id);
+  void SetProjectsFolder(std::string folderName);
+  std::vector<Project> GetAllProjects();
+  bool CreateProject(std::string s);
+  void CreateProject();
+  void LoadProject();
+  void SaveProject(int id);
+  void DeleteProject(int id);
 
-    private:
-        std::vector<Project> projects;
+  std::string projectsFolder = "";
 
-        // NOTE: quebra galho por enquanto, pois se fechar a aplicacao o counter reseta, precisa de persistencia se quisermos usar sequencial
-        int id_count;
+private:
+  std::vector<Project> projects;
+
+  // NOTE: quebra galho por enquanto, pois se fechar a aplicacao o counter
+  // reseta, precisa de persistencia se quisermos usar sequencial
+  int id_count;
 };

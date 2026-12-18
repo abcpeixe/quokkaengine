@@ -1,4 +1,6 @@
 #include "project_manager.h"
+#include <iostream>
+#include <ostream>
 
 using json = nlohmann::json;
 
@@ -6,84 +8,89 @@ using json = nlohmann::json;
 ProjectManager::ProjectManager() { id_count = 1; }
 ProjectManager::~ProjectManager() {}
 
-bool ProjectManager::CreateProject(std::string s)
-{
-    bool canBeCreated = true;
+bool ProjectManager::CreateProject(std::string s) {
+  bool canBeCreated = true;
+  if (projectsFolder.empty()) {
+    canBeCreated = false;
+    std::cout << "Set projects folder first!" << std::endl;
+  };
 
-    for(int i=0; i<projects.size(); i++)
-    {
-        if(s==projects[i].GetName()) { canBeCreated=false; }
-    }
+  for (int i = 0; i < projects.size(); i++) {
+    if (s == projects[i].GetName()) {
+      canBeCreated = false;
+    } // comentar oq isso faz
+  }
 
-    if (canBeCreated == true){
-        Project newProject = Project(id_count, s);
-        projects.push_back(newProject);
-    }
-    else{
-        return false;
-    }
-
-    // TODO: remover isso o mais breve possivel
-    id_count++;
-    return true;
-
-}
-
-void ProjectManager::CreateProject()
-{
-    Project newProject = Project(id_count);
+  if (canBeCreated == true) {
+    Project newProject = Project(id_count, s);
     projects.push_back(newProject);
+  } else {
+    return false;
+  }
 
-    // TODO: remover isso o mais breve possivel
-    id_count++;
+  // TODO: remover isso o mais breve possivel
+  id_count++;
+  return true;
 }
 
-void ProjectManager::DeleteProject(int id)
-{ 
-    int pPos = -1;
-    for(int i=0; i<projects.size(); i++)
-    {
-        if (projects[i].GetId() == id) { pPos = i; }
+void ProjectManager::CreateProject() {
+  Project newProject = Project(id_count);
+  projects.push_back(newProject);
+
+  // TODO: remover isso o mais breve possivel
+  id_count++;
+}
+
+void ProjectManager::DeleteProject(int id) {
+  int pPos = -1;
+  for (int i = 0; i < projects.size(); i++) {
+    if (projects[i].GetId() == id) {
+      pPos = i;
     }
-    
-    if (pPos == -1) { std::cout << "This Project doesn't exists.\n"; }
-    else { projects.erase(projects.begin() + pPos); }
+  }
+
+  if (pPos == -1) {
+    std::cout << "This Project doesn't exists.\n";
+  } else {
+    projects.erase(projects.begin() + pPos);
+  }
+}
+
+void ProjectManager::SetProjectsFolder(std::string folderName) {
+  projectsFolder = folderName;
 }
 
 std::vector<Project> ProjectManager::GetAllProjects()
 
 {
-    // NOTE: isso aqui printa de um em um para validar se existem ou nao
-    // for(int i=0; i<projects.size(); i++)
-    // {
-    //     std::cout << projects[i].About() << "\n\n";
-    // }
+  // NOTE: isso aqui printa de um em um para validar se existem ou nao
+  // for(int i=0; i<projects.size(); i++)
+  // {
+  //     std::cout << projects[i].About() << "\n\n";
+  // }
 
-    return projects;
+  return projects;
 }
 
-void ProjectManager::SaveProject(int id)
-{
-    int pPos = -1;
-    for(int i=0; i<projects.size(); i++)
-    {
-        if (projects[i].GetId() == id) { pPos = i; }
+void ProjectManager::SaveProject(int id) {
+  int pPos = -1;
+  for (int i = 0; i < projects.size(); i++) {
+    if (projects[i].GetId() == id) {
+      pPos = i;
     }
+  }
 
-    if(pPos!=-1)
-    {
-        json objToSave = {
-            {"name", projects[pPos].GetName()},
-            {"id", projects[pPos].GetId()},
-            {"fps", projects[pPos].GetFPS()},
-            {"scr_width", projects[pPos].GetWidth()},
-            {"scr_height", projects[pPos].GetHeight()},
-            {"runEmbedded", projects[pPos].GetEmbedded()}
-        };
+  if (pPos != -1) {
+    json objToSave = {{"name", projects[pPos].GetName()},
+                      {"id", projects[pPos].GetId()},
+                      {"fps", projects[pPos].GetFPS()},
+                      {"scr_width", projects[pPos].GetWidth()},
+                      {"scr_height", projects[pPos].GetHeight()},
+                      {"runEmbedded", projects[pPos].GetEmbedded()}};
 
-        // TODO: validacao
-        std::ofstream file("settings.json");
-        file << objToSave;
-        file.close();
-    }
+    // TODO: validacao
+    std::ofstream file("settings.json");
+    file << objToSave;
+    file.close();
+  }
 }

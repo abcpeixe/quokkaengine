@@ -35,7 +35,15 @@ fetchcontent_declare(
   GIT_SHALLOW TRUE
 )
 
-fetchcontent_makeavailable(imgui rlimgui json raylib)
+fetchcontent_declare(
+  nfd
+  GIT_REPOSITORY https://github.com/btzy/nativefiledialog-extended.git
+  GIT_TAG master
+  GIT_SHALLOW TRUE
+  GIT_SUBMODULES_RECURSE TRUE
+)
+
+fetchcontent_makeavailable(imgui rlimgui json raylib nfd)
 
 file(GLOB IMGUI_SOURCES CONFIGURE_DEPENDS ${imgui_SOURCE_DIR}/*.cpp)
 
@@ -61,6 +69,7 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
 raylib
 rlimgui_lib
 nlohmann_json::nlohmann_json
+nfd
 )
 
 option(ENABLE_SANITIZERS "Enable AddressSanitizer and UBSan" OFF)
