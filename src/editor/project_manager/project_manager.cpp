@@ -1,4 +1,5 @@
 #include "project_manager.h"
+#include <filesystem>
 #include <iostream>
 #include <ostream>
 
@@ -89,7 +90,10 @@ void ProjectManager::SaveProject(int id) {
                       {"runEmbedded", projects[pPos].GetEmbedded()}};
 
     // TODO: validacao
-    std::ofstream file("settings.json");
+    std::filesystem::path finalPath =
+        std::filesystem::path(projectsFolder) / "settings.json";
+
+    std::ofstream file(finalPath);
     file << objToSave;
     file.close();
   }
