@@ -1,5 +1,5 @@
+#pragma once
 #include <iostream>
-#include <nlohmann/json.hpp>
 #include <string>
 
 class Project
@@ -20,8 +20,11 @@ class Project
         int GetFPS();
         bool GetEmbedded();
 
+        std::string About();
+
     private:
         std::string name;
+        int id;
         int fps;
         int SCR_WIDTH;
         int SCR_HEIGHT;

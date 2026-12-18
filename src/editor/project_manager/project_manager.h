@@ -2,17 +2,24 @@
 #include <iostream>
 #include <fstream>
 #include "project.h"
+#include <vector>
+#include <string>
 
 class ProjectManager {
     public:
-        ~ProjectManager();
+        // TODO: remover esse construtor quebra galho
         ProjectManager();
+        ~ProjectManager();
 
-        void GetAllProjects();
+        std::vector<Project> GetAllProjects();
+        void CreateProject(std::string s);
         void CreateProject();
         void LoadProject();
         void SaveProject();
-        int CountProjects();
 
+    private:
+        std::vector<Project> projects;
 
-}
+        // NOTE: quebra galho por enquanto, pois se fechar a aplicacao o counter reseta, precisa de persistencia se quisermos usar sequencial
+        int id_count;
+};

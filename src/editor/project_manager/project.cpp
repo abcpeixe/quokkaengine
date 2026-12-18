@@ -1,18 +1,13 @@
-#include <iostream>
-#include <nlohmann/json.hpp>
-#include <string>
-
 #include "project.h"
-
-using json = nlohmann::json;
 
 Project::Project(int n)
 {
+    id = n;
     std::string pName = "Project #" + std::to_string(n);
     name = pName;
     fps = 60;
     SCR_WIDTH = 800;
-    SCR_WIDTH = 600;
+    SCR_HEIGHT = 600;
     runEmbedded = true;
 
     std::cout << pName << " has been created.\n"; 
@@ -20,10 +15,11 @@ Project::Project(int n)
 
 Project::Project(int n, std::string pName)
 {
+    id = n;
     name = pName;
     fps = 60;
     SCR_WIDTH = 800;
-    SCR_WIDTH = 600;
+    SCR_HEIGHT = 600;
     runEmbedded = true;
 
     std::cout << pName << " has been created.\n"; 
@@ -79,4 +75,9 @@ void Project::SetHeight(int h)
 void Project::SetEmbedded(bool b)
 {
     runEmbedded = b;
+}
+
+std::string Project::About()
+{
+    return "Name: " + name + "\nFps: " + std::to_string(fps) + "\n" + std::to_string(SCR_WIDTH) + "x" + std::to_string(SCR_HEIGHT) + "\nEmbedded: " + std::to_string(runEmbedded) + "\n";
 }
