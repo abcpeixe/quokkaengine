@@ -25,6 +25,16 @@ Project::Project(int n, std::string pName)
     std::cout << pName << " has been created.\n"; 
 }
 
+Project::Project(std::string t, int n, int w, int h, int f, bool e)
+{
+    name = t;
+    id = n;
+    SCR_WIDTH = w;
+    SCR_HEIGHT = h;
+    fps = f;
+    runEmbedded = e;
+}
+
 // getters
 std::string Project::GetName()
 {

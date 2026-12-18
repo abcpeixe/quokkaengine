@@ -7,6 +7,7 @@ class Project
     public:
         Project(int n);
         Project(int n, std::string pName);
+        Project(std::string t, int n, int w, int h, int f, bool e);
 
         void SetName(std::string pName);
         void SetWidth(int w);
