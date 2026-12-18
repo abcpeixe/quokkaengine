@@ -63,6 +63,18 @@ rlimgui_lib
 nlohmann_json::nlohmann_json
 )
 
-set(SANITIZER_FLAGS -fsanitize=address,undefined -fno-omit-frame-pointer -g)
-target_compile_options(${PROJECT_NAME} PRIVATE ${SANITIZER_FLAGS})
-target_link_options(${PROJECT_NAME} PRIVATE ${SANITIZER_FLAGS})
+option(ENABLE_SANITIZERS "Enable AddressSanitizer and UBSan" OFF)
+
+if(ENABLE_SANITIZERS)
+    if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+        target_compile_options(${PROJECT_NAME} PRIVATE
+            -fsanitize=address,undefined
+            -fno-omit-frame-pointer
+            -g
+        )
+
+        target_link_options(${PROJECT_NAME} PRIVATE
+            -fsanitize=address,undefined
+        )
+    endif()
+endif()
