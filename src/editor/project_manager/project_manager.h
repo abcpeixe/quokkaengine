@@ -4,6 +4,8 @@
 #include "project.h"
 #include <vector>
 #include <string>
+#include <filesystem>
+#include <nlohmann/json.hpp>
 
 class ProjectManager {
     public:
@@ -15,7 +17,7 @@ class ProjectManager {
         bool CreateProject(std::string s);
         void CreateProject();
         void LoadProject();
-        void SaveProject();
+        void SaveProject(int id);
         void DeleteProject(int id);
 
     private:

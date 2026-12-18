@@ -7,6 +7,7 @@
 #include "project_manager/project.h"
 #include "project_manager/project_manager.h"
 #include <optional>
+#include <cstring>
 
 class Editor {
 public:

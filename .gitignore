@@ -2,3 +2,5 @@ build/
 /imgui.ini
 /editor.cfg
 /compile_commands.json
+settings.json
+/projects

@@ -24,12 +24,22 @@ void Editor::Draw() {
   if (ImGui::Button("Create Project")) {
     projectManager.CreateProject(projectName);
   };
+
   ImGui::Separator();
   ImGui::Text("Projects");
   for (Project project : projectManager.GetAllProjects()) {
     if (ImGui::Button(project.GetName().c_str())) {
       currentProject = project;
     }
+    
+    // TODO: Fazer essa conversao de forma mais facil ne :P
+    std::string saveText = "Save Project ##" + std::to_string(project.GetId());
+
+    if (ImGui::Button(saveText.c_str())) {
+      projectManager.SaveProject(project.GetId());
+    };
+
+    ImGui::Spacing();
   }
 
   ImGui::End();

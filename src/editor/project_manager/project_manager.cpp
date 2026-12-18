@@ -1,5 +1,7 @@
 #include "project_manager.h"
 
+using json = nlohmann::json;
+
 // TODO: quebra galho absurdo, sai daqui id count
 ProjectManager::ProjectManager() { id_count = 1; }
 ProjectManager::~ProjectManager() {}
@@ -49,6 +51,7 @@ void ProjectManager::DeleteProject(int id)
 }
 
 std::vector<Project> ProjectManager::GetAllProjects()
+
 {
     // NOTE: isso aqui printa de um em um para validar se existem ou nao
     // for(int i=0; i<projects.size(); i++)
@@ -57,4 +60,30 @@ std::vector<Project> ProjectManager::GetAllProjects()
     // }
 
     return projects;
+}
+
+void ProjectManager::SaveProject(int id)
+{
+    int pPos = -1;
+    for(int i=0; i<projects.size(); i++)
+    {
+        if (projects[i].GetId() == id) { pPos = i; }
+    }
+
+    if(pPos!=-1)
+    {
+        json objToSave = {
+            {"name", projects[pPos].GetName()},
+            {"id", projects[pPos].GetId()},
+            {"fps", projects[pPos].GetFPS()},
+            {"scr_width", projects[pPos].GetWidth()},
+            {"scr_height", projects[pPos].GetHeight()},
+            {"runEmbedded", projects[pPos].GetEmbedded()}
+        };
+
+        // TODO: validacao
+        std::ofstream file("settings.json");
+        file << objToSave;
+        file.close();
+    }
 }
