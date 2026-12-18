@@ -4,13 +4,27 @@
 ProjectManager::ProjectManager() { id_count = 1; }
 ProjectManager::~ProjectManager() {}
 
-void ProjectManager::CreateProject(std::string s)
+bool ProjectManager::CreateProject(std::string s)
 {
-    Project newProject = Project(id_count, s);
-    projects.push_back(newProject);
+    bool canBeCreated = true;
+
+    for(int i=0; i<projects.size(); i++)
+    {
+        if(s==projects[i].GetName()) { canBeCreated=false; }
+    }
+
+    if (canBeCreated == true){
+        Project newProject = Project(id_count, s);
+        projects.push_back(newProject);
+    }
+    else{
+        return false;
+    }
 
     // TODO: remover isso o mais breve possivel
     id_count++;
+    return true;
+
 }
 
 void ProjectManager::CreateProject()
@@ -36,10 +50,11 @@ void ProjectManager::DeleteProject(int id)
 
 std::vector<Project> ProjectManager::GetAllProjects()
 {
-    for(int i=0; i<projects.size(); i++)
-    {
-        std::cout << projects[i].About() << "\n\n";
-    }
+    // NOTE: isso aqui printa de um em um para validar se existem ou nao
+    // for(int i=0; i<projects.size(); i++)
+    // {
+    //     std::cout << projects[i].About() << "\n\n";
+    // }
 
     return projects;
 }

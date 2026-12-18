@@ -1,6 +1,10 @@
 #include "editor/editor.h"
 #include "imgui.h"
 
+Editor::Editor() {
+  projectManager = ProjectManager();
+}
+
 void Editor::Draw() {
 
   ImGuiViewport *viewport =
@@ -15,12 +19,15 @@ void Editor::Draw() {
                    ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoTitleBar);
 
   ImGui::InputText("-", projectName, sizeof(projectName));
+
+  // TODO: ajustar esse input para nao criar projeto com nome vazio
   if (ImGui::Button("Create Project")) {
+    projectManager.CreateProject(projectName);
   };
   ImGui::Separator();
   ImGui::Text("Projects");
-  for (const auto &project : projects) {
-    if (ImGui::Button(project.c_str())) {
+  for (Project project : projectManager.GetAllProjects()) {
+    if (ImGui::Button(project.GetName().c_str())) {
       currentProject = project;
     }
   }

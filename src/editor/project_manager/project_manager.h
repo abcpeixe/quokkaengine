@@ -12,7 +12,7 @@ class ProjectManager {
         ~ProjectManager();
 
         std::vector<Project> GetAllProjects();
-        void CreateProject(std::string s);
+        bool CreateProject(std::string s);
         void CreateProject();
         void LoadProject();
         void SaveProject();

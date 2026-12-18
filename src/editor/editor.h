@@ -4,19 +4,24 @@
 #include <raylib.h>
 #include <string>
 #include <vector>
+#include "project_manager/project.h"
+#include "project_manager/project_manager.h"
+#include <optional>
 
 class Editor {
 public:
-  void Draw();
 
+  Editor();
+
+  void Draw();
   bool OpenProject(const std::string &name);
   void PlayProject() { std::cout << projectName << std::endl; };
   ~Editor();
 
 private:
-  std::vector<std::string> projects;
+  ProjectManager projectManager;
 
-  std::string currentProject;
+  std::optional<Project> currentProject;
 
-  char projectName[128] = "";
+  char projectName[128] = "Project 1";
 };
