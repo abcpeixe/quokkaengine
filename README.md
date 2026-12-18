@@ -7,9 +7,9 @@ a engine é separada em:
 depende do imgui e da engine, roda runtime no modo embedded ou numa janela externa dependendo da config do projeto
 
 ## - runtime -
-executa módulos/subsistemas da engine (renderingserver, physicsserver, input, atualiza scenetree, etc), depende da engine e só conhece coisas da raylib porque já foram encapsuladas pela engine
+executa módulos/subsistemas do core (renderingserver, physicsserver, input, atualiza scenetree, etc), depende da core e só conhece coisas da raylib porque já foram encapsuladas pela core
 
-## - engine -
+## - core -
 usado pelo runtime, pelo editor e depende da raylib (não conhece o jogo, o runtime nem o editor)
 
 ## ----------
@@ -22,7 +22,7 @@ jogo exportado = runtime + game
 editor = editor + runtime + game
 
 
-game é um jogo real da engine e fica fora da pasta da engine
+game é um jogo real do core e fica fora da pasta da core
 
 # a fazer
 por enquanto implementar um sistema que lista projetos ao abrir o editor e ao abrir um projeto isso some e aparece na tela coisas do projeto em si
