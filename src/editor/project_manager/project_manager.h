@@ -16,6 +16,7 @@ class ProjectManager {
         void CreateProject();
         void LoadProject();
         void SaveProject();
+        void DeleteProject(int id);
 
     private:
         std::vector<Project> projects;

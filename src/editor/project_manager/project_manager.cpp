@@ -22,6 +22,18 @@ void ProjectManager::CreateProject()
     id_count++;
 }
 
+void ProjectManager::DeleteProject(int id)
+{ 
+    int pPos = -1;
+    for(int i=0; i<projects.size(); i++)
+    {
+        if (projects[i].GetId() == id) { pPos = i; }
+    }
+    
+    if (pPos == -1) { std::cout << "This Project doesn't exists.\n"; }
+    else { projects.erase(projects.begin() + pPos); }
+}
+
 std::vector<Project> ProjectManager::GetAllProjects()
 {
     for(int i=0; i<projects.size(); i++)

@@ -51,6 +51,11 @@ int Project::GetFPS()
     return fps;
 }
 
+int Project::GetId()
+{
+    return id;
+}
+
 // setters
 void Project::SetName(std::string pName)
 {

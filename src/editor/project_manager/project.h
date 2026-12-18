@@ -20,6 +20,8 @@ class Project
         int GetFPS();
         bool GetEmbedded();
 
+        int GetId();
+
         std::string About();
 
     private:
