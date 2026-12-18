@@ -1,0 +1,30 @@
+#include <iostream>
+#include <nlohmann/json.hpp>
+#include <string>
+
+class Project
+{
+    public:
+        Project(int n);
+        Project(int n, std::string pName);
+
+        void SetName(std::string pName);
+        void SetWidth(int w);
+        void SetHeight(int h);
+        void SetFPS(int f);
+        void SetEmbedded(bool b);
+
+        std::string GetName();
+        int GetWidth();
+        int GetHeight();
+        int GetFPS();
+        bool GetEmbedded();
+
+    private:
+        std::string name;
+        int fps;
+        int SCR_WIDTH;
+        int SCR_HEIGHT;
+        bool runEmbedded;
+
+};
