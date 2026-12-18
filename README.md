@@ -1,7 +1,11 @@
 # quokkaengine
 
 # estrutura da engine:
-a engine é separada em editor(depende do imgui e da engine), runtime (executa módulos/subsistemas da engine (renderingserver, physicsserver, input, atualiza scenetree, etc), depende da engine e só conhece coisas da raylib que foram encapsuladas pela engine) e engine (usado pelo runtime, pelo editor e depende da raylib (não conhece jogo, runtime nem editor))
+a engine é separada em:
+editor(depende do imgui e da engine, roda runtime no modo embedded ou numa janela externa dependendo da config do projeto)
+runtime (executa módulos/subsistemas da engine (renderingserver, physicsserver, input, atualiza scenetree, etc), depende da engine e só conhece coisas da raylib que foram encapsuladas pela engine)
+engine (usado pelo runtime, pelo editor e depende da raylib (não conhece jogo, runtime nem editor))
+
 runtime não deve depender do editor, para que assim um jogo compilado sozinho funcione fora do editor
 
 jogo exportado = runtime + game
