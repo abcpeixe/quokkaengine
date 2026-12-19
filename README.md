@@ -24,5 +24,11 @@ editor = editor + runtime + game
 
 game é um jogo real do core e fica fora da pasta da core
 
-# a fazer
-por enquanto implementar um sistema que lista projetos ao abrir o editor e ao abrir um projeto isso some e aparece na tela coisas do projeto em si
+# roadmap
+- Salvar a pasta de projetos no settings.cfg na raiz da engine
+- Implementar serialização e deserialização das cenas em json (persistencia de cenas)
+- Falta dar pra setar a cena inicial do jogo no editor (vem depois da serialização de cenas)
+- Implementar a janela de inspetor (cada node publica suas propriedades que devem aparecer)
+- Implementar a janela de cena (que nem a godot)
+- Implementar um jeito de programar na engine (scripting lua/python ou c++ mesmo ou algo do tipo)
+- depois vem as features (implementar node de characterbody que conhece colisões do mapa, implementar geometria mais complexa, etc)
