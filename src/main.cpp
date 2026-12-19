@@ -23,7 +23,7 @@ int main() {
       mainScene.root->AddChild(std::make_unique<Viewport>("MainViewport"));
   RaycastingCamera *raycastingCamera =
       viewport->AddChild(std::make_unique<RaycastingCamera>("Camera"));
-  
+
   raycastingCamera->viewport = viewport;
   raycastingCamera->map = &map;
 
