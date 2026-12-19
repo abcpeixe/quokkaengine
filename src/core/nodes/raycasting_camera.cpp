@@ -49,5 +49,5 @@ void RaycastingCamera::RayCasting(Vector2 resolution) {
 }
 
 void RaycastingCamera::InputUpdate(Input &input) {
-  yShearingOffset += input.look.y;
+  yShearingOffset -= input.look.y;
 };
