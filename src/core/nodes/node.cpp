@@ -1,4 +1,5 @@
 #include "node.h"
+#include "core/input/input.h"
 #include <memory>
 
 void Node::UpdateTree(float delta) {
@@ -14,5 +15,13 @@ void Node::DrawTree() {
 
   for (const auto &child : children) {
     child->DrawTree();
+  }
+}
+
+void Node::InputUpdateTree(Input &input) {
+  InputUpdate(input);
+
+  for (const auto &child : children) {
+    child->InputUpdateTree(input);
   }
 }

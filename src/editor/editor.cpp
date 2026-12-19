@@ -1,15 +1,20 @@
 #include "editor/editor.h"
+#include "core/input/input.h"
 #include "core/nodes/viewport.h"
+#include "core/scene.h"
 #include "editor/core/file_dialog.h"
 #include "imgui.h"
 #include "imgui_internal.h"
+#include "raylib.h"
 #include "rlImGui.h"
+#include "runtime/runtime.h"
 #include <optional>
 #include <string>
 
 Editor::Editor() { projectManager = ProjectManager(); }
 
-void Editor::Draw(Viewport &viewport) {
+void Editor::Draw(Viewport &viewport, Input &input, Runtime &runtime,
+                  Scene &scene) {
 
   if (currentProject) {
     ImGuiViewport *igViewport =
@@ -40,10 +45,25 @@ void Editor::Draw(Viewport &viewport) {
     ImGui::End();
 
     ImGui::Begin("Game");
-    ImVec2 avail = ImGui::GetWindowSize();
-    if (avail.x > 0 && avail.y > 0) {
-      viewport.Resize((int)avail.x, (int)avail.y);
-      rlImGuiImageRenderTextureFit(&viewport.GetRenderTexture(), true);
+    if (input.IsActionJustPressed("PlayGame")) {
+      gameRunning = true;
+      runtime.Start(scene);
+    }
+    if (input.IsActionJustPressed("StopRuntime")) {
+      gameRunning = false;
+      runtime.Shutdown();
+      ShowCursor();
+    }
+    if (gameRunning) {
+      runtime.Run(GetFrameTime(), input);
+      ImVec2 avail = ImGui::GetWindowSize();
+      if (avail.x > 0 && avail.y > 0) {
+        viewport.Resize((int)avail.x, (int)avail.y);
+        rlImGuiImageRenderTextureFit(&viewport.GetRenderTexture(), true);
+      }
+      if (ImGui::IsWindowFocused()) {
+        DisableCursor();
+      }
     }
     ImGui::End();
 

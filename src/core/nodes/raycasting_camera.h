@@ -1,3 +1,5 @@
+#include "core/input/input.h"
+#include "core/nodes/node2d.h"
 #include "core/nodes/viewport.h"
 #include "core/resources/map_2d.h"
 #include "raylib.h"
@@ -22,6 +24,8 @@ public:
     Vector2 resolution = {(float)viewport->width, (float)viewport->height};
     RayCasting(resolution);
   };
+
+  virtual void InputUpdate(Input &input) override;
 
 private:
   void RayCasting(Vector2 resolution);

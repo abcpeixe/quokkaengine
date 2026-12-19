@@ -1,4 +1,5 @@
 #pragma once
+#include "core/input/input.h"
 #include <memory.h>
 #include <memory>
 #include <string>
@@ -19,9 +20,11 @@ public:
 
   virtual void Update(float /*delta*/) {};
   virtual void Draw() {};
+  virtual void InputUpdate(Input &input) {};
 
-  void UpdateTree(float delta);
+  virtual void UpdateTree(float delta);
   virtual void DrawTree();
+  virtual void InputUpdateTree(Input &input);
 
   Node *GetParent() const { return parent; }
   const std::vector<std::unique_ptr<Node>> &GetChildren() const {

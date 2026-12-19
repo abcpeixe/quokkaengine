@@ -1,3 +1,4 @@
+#include "core/input/input.h"
 #include "core/nodes/raycasting_camera.h"
 #include "core/nodes/viewport.h"
 #include "core/resources/map_2d.h"
@@ -31,18 +32,20 @@ int main() {
 
   InitWindow(800, 800, "quokka engine");
   SetTargetFPS(60);
+  SetExitKey(KEY_NULL);
   rlImGuiSetup(true);
   ImGui::GetIO().ConfigFlags |= ImGuiConfigFlags_DockingEnable;
   Editor editor;
+  Input input;
 
   runtime.Start(mainScene);
   while (!WindowShouldClose()) {
+    input.Update();
     float delta = GetFrameTime();
     BeginDrawing();
     ClearBackground(DARKGRAY);
-    runtime.Run(delta);
     rlImGuiBegin();
-    editor.Draw(*viewport);
+    editor.Draw(*viewport, input, runtime, mainScene);
     rlImGuiEnd();
     EndDrawing();
   };

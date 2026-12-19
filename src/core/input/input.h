@@ -33,6 +33,9 @@ public:
   Vector2 GetVector(const std::string &negativeX, const std::string &positiveX,
                     const std::string &negativeY, const std::string &positiveY);
 
+  void CaptureMouse();
+  void ReleaseMouse();
+
 private:
   void HandleMouse();
   void HandleActions();

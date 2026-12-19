@@ -1,4 +1,5 @@
 #include "core/nodes/raycasting_camera.h"
+#include "core/nodes/node.h"
 #include "raylib.h"
 #include <algorithm>
 #include <cmath>
@@ -46,3 +47,7 @@ void RaycastingCamera::RayCasting(Vector2 resolution) {
     DrawLine(x, halfH + wallH + yShearingOffset, x, screenH, DARKGREEN);
   }
 }
+
+void RaycastingCamera::InputUpdate(Input &input) {
+  yShearingOffset += input.look.y;
+};

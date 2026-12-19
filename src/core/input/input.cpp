@@ -36,6 +36,10 @@ Input::Input() {
   bindings["Jump"] = {KEY_SPACE};
   bindings["Crouch"] = {KEY_LEFT_SHIFT};
   bindings["Sprint"] = {KEY_Q, KEY_LEFT_CONTROL};
+  // editor
+  bindings["PlayGame"] = {KEY_F5};
+  bindings["PlayCurrentScene"] = {KEY_F6};
+  bindings["StopRuntime"] = {KEY_F8};
 }
 
 void Input::Update() {
