@@ -1,10 +1,12 @@
 #pragma once
 #include "core/input/input.h"
+#include "core/nodes/node.h"
 #include "core/nodes/viewport.h"
 #include "core/resources/scene.h"
 #include "core/runtime/runtime.h"
 #include "project_manager/project.h"
 #include "project_manager/project_manager.h"
+#include <cstddef>
 #include <iostream>
 #include <optional>
 #include <ostream>
@@ -13,7 +15,10 @@
 
 class Editor {
 public:
-  Editor();
+  Editor(Scene firstOpenScene);
+
+  Scene openScene;
+  Node *selectedNode = openScene.root.get();
 
   void Draw(Viewport &viewport, Input &input, Runtime &runtime, Scene &scene);
   bool OpenProject(const std::string &name);
@@ -21,6 +26,8 @@ public:
   ~Editor();
 
   bool gameRunning = false;
+
+  Scene &GetOpenScene() { return openScene; }
 
 private:
   ProjectManager projectManager;

@@ -1,17 +1,46 @@
 #include "editor/editor.h"
 #include "core/input/input.h"
+#include "core/nodes/node.h"
 #include "core/nodes/viewport.h"
 #include "core/resources/scene.h"
 #include "core/runtime/runtime.h"
 #include "editor/core/file_dialog.h"
+#include "editor/project_manager/project_manager.h"
 #include "imgui.h"
 #include "imgui_internal.h"
 #include "raylib.h"
 #include "rlImGui.h"
+#include <algorithm>
 #include <optional>
 #include <string>
 
-Editor::Editor() { projectManager = ProjectManager(); }
+Editor::Editor(Scene firstOpenScene)
+    : openScene(std::move(firstOpenScene)), projectManager() {}
+
+static void DrawSceneTreeNode(Node &node, Node *&selected) {
+  const auto &children = node.GetChildren();
+  bool isLeaf = children.empty();
+
+  ImGuiTreeNodeFlags flags = ImGuiTreeNodeFlags_DefaultOpen |
+                             ImGuiTreeNodeFlags_OpenOnArrow |
+                             ImGuiTreeNodeFlags_SpanAvailWidth;
+
+  if (isLeaf)
+    flags |= ImGuiTreeNodeFlags_Leaf;
+  if (selected == &node)
+    flags |= ImGuiTreeNodeFlags_Selected;
+
+  bool opened = ImGui::TreeNodeEx(&node, flags, node.name.c_str());
+
+  if (ImGui::IsItemClicked() && !ImGui::IsItemToggledOpen())
+    selected = &node;
+
+  if (opened) {
+    for (const auto &child : children)
+      DrawSceneTreeNode(*child, selected);
+    ImGui::TreePop();
+  }
+}
 
 void Editor::Draw(Viewport &viewport, Input &input, Runtime &runtime,
                   Scene &scene) {
@@ -68,6 +97,7 @@ void Editor::Draw(Viewport &viewport, Input &input, Runtime &runtime,
     ImGui::End();
 
     ImGui::Begin("Scene");
+    DrawSceneTreeNode(*openScene.root, selectedNode);
     ImGui::End();
 
   } else {

@@ -11,6 +11,7 @@
 #include <raylib.h>
 #include <rlImGui.h>
 #include <string>
+#include <utility>
 
 void RunEditor() {
 
@@ -39,7 +40,7 @@ void RunEditor() {
   SetExitKey(KEY_NULL);
   rlImGuiSetup(true);
   ImGui::GetIO().ConfigFlags |= ImGuiConfigFlags_DockingEnable;
-  Editor editor;
+  Editor editor(std::move(mainScene));
   Input input;
   while (!WindowShouldClose()) {
     input.Update();
@@ -47,7 +48,7 @@ void RunEditor() {
     BeginDrawing();
     ClearBackground(DARKGRAY);
     rlImGuiBegin();
-    editor.Draw(*viewport, input, runtime, mainScene);
+    editor.Draw(*viewport, input, runtime, editor.GetOpenScene());
     rlImGuiEnd();
     EndDrawing();
   };
@@ -55,55 +56,7 @@ void RunEditor() {
   CloseWindow();
 }
 
-void RunGame() {
-  // (cena hardcoded) isso aqui devia sair do main depois, já que uma cena
-  // pertenceria a um jogo
-
-  std::string base = GetApplicationDirectory();
-
-  Map2D map = loadMapFromImage(base + "map.png");
-
-  Scene mainScene;
-
-  Viewport *viewport =
-      mainScene.root->AddChild(std::make_unique<Viewport>("MainViewport"));
-  RaycastingCamera *raycastingCamera =
-      viewport->AddChild(std::make_unique<RaycastingCamera>("Camera"));
-
-  raycastingCamera->viewport = viewport;
-  raycastingCamera->map = &map;
-
-  // ---------------------------------------------------------------
-  Runtime runtime;
-
-  InitWindow(800, 600, "quokka engine");
-  SetTargetFPS(60);
-  SetExitKey(KEY_NULL);
-  Editor editor;
-  Input input;
-  runtime.Start(mainScene);
-  DisableCursor();
-  while (!WindowShouldClose()) {
-    viewport->Resize(GetScreenWidth(), GetScreenHeight());
-    input.Update();
-    float delta = GetFrameTime();
-    runtime.Run(delta, input);
-    BeginDrawing();
-    ClearBackground(DARKGRAY);
-
-    Texture2D viewportTexture = viewport->GetRenderTexture().texture;
-    Rectangle source = {0, 0, (float)viewportTexture.width,
-                        -(float)viewportTexture.height};
-    Rectangle dest = {0, 0, (float)GetScreenWidth(), (float)GetScreenHeight()};
-    DrawTexturePro(viewportTexture, source, dest, {0, 0}, 0, WHITE);
-    EndDrawing();
-  };
-  runtime.Shutdown();
-  CloseWindow();
-}
-
 int main() {
-  // RunEditor();
   RunEditor();
   return 0;
 }
