@@ -79,7 +79,9 @@ if(EDITOR)
 endif()
 
 if(NOT EDITOR)
-  add_library(${PROJECT_NAME} ${SOURCES})
+  add_library(${PROJECT_NAME} STATIC ${SOURCES})
+  file(GLOB_RECURSE SOURCES_H CONFIGURE_DEPENDS ${CMAKE_SOURCE_DIR}/src/*.h)
+  target_include_directories(${PROJECT_NAME} PUBLIC SOURCES_H)
 endif()
 
 if(EDITOR)
