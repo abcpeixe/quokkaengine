@@ -72,7 +72,7 @@ ${CMAKE_CURRENT_SOURCE_DIR}/src
 
 endif()
 
-file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS ${CMAKE_SOURCE_DIR}/src/*.cpp)
+file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp)
 
 if(EDITOR)
   add_executable(${PROJECT_NAME} ${SOURCES})
@@ -80,8 +80,7 @@ endif()
 
 if(NOT EDITOR)
   add_library(${PROJECT_NAME} STATIC ${SOURCES})
-  file(GLOB_RECURSE SOURCES_H CONFIGURE_DEPENDS ${CMAKE_SOURCE_DIR}/src/*.h)
-  target_include_directories(${PROJECT_NAME} PUBLIC SOURCES_H)
+  target_include_directories(${PROJECT_NAME} PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
 endif()
 
 if(EDITOR)
