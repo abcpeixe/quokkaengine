@@ -35,9 +35,8 @@ fetchcontent_declare(
 
 fetchcontent_declare(
   raylib
-  GIT_REPOSITORY https://github.com/raysan5/raylib.git
-  GIT_TAG 6.0
-  GIT_SHALLOW TRUE
+  URL https://github.com/raysan5/raylib/archive/refs/tags/6.0.tar.gz
+  DOWNLOAD_EXTRACT_TIMESTAMP TRUE
 )
 
 if(EDITOR)
