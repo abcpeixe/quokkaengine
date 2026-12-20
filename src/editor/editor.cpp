@@ -94,7 +94,7 @@ void Editor::Draw(Viewport &viewport, Input &input, Runtime &runtime,
       ShowCursor();
     }
     if (gameRunning) {
-      runtime.Run(GetFrameTime(), input);
+      runtime.Run(GetFrameTime());
       ImVec2 avail = ImGui::GetWindowSize();
       if (avail.x > 0 && avail.y > 0) {
         viewport.Resize((int)avail.x, (int)avail.y);

@@ -4,8 +4,9 @@
 
 class Runtime {
 public:
+  Input input;
   void Start(const Scene &scene);
-  void Run(float delta, Input &input);
+  void Run(float delta);
   void Shutdown();
   Node *runtimeScene = nullptr;
 };

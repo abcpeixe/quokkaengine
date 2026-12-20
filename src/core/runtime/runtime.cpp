@@ -3,7 +3,8 @@
 
 void Runtime::Start(const Scene &scene) { runtimeScene = scene.GetRoot(); }
 
-void Runtime::Run(float delta, Input &input) {
+void Runtime::Run(float delta) {
+  input.Update();
   runtimeScene->UpdateTree(delta);
   runtimeScene->DrawTree();
   runtimeScene->InputUpdateTree(input);
