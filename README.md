@@ -36,7 +36,6 @@ game é um jogo real e fica fora da pasta da engine, os jogos ficam na pasta de 
 - Migrar de raylib pra opengl+sdl3? (reduziria a quase nada o tamanho de um projeto e do jogo)
 - Levar o runtime para dentro da pasta core?
 - Fazer o editor criar o cmakelists.txt de jogo + um src/main.cpp minimo na pasta do projeto toda vez que cria um novo projeto (que nem ele cria o projects.json)
-- Salvar a pasta de projetos no settings.cfg na raiz da engine
 - Implementar serialização e deserialização das cenas em json (persistencia de cenas)
 - Implementar na engine registry de nodes novos para o register_types.cpp do jogo usar
 - Falta dar pra setar a cena inicial do jogo no editor (vem depois da serialização de cenas)
