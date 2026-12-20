@@ -104,6 +104,6 @@ void RunGame() {
 
 int main() {
   // RunEditor();
-  RunGame();
+  RunEditor();
   return 0;
 }

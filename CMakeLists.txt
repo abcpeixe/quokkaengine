@@ -8,19 +8,23 @@ set(BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
 
 include(FetchContent)
 
-fetchcontent_declare(
+option(EDITOR "Will compile the editor executable" OFF)
+
+if(EDITOR)
+  fetchcontent_declare(
   imgui
   GIT_REPOSITORY https://github.com/ocornut/imgui.git
   GIT_TAG docking
   GIT_SHALLOW TRUE
 )
 
-fetchcontent_declare(
+  fetchcontent_declare(
   rlimgui
   GIT_REPOSITORY https://github.com/raylib-extras/rlImGui.git
   GIT_TAG main
   GIT_SHALLOW TRUE
 )
+endif()
 
 fetchcontent_declare(
   json
@@ -35,7 +39,8 @@ fetchcontent_declare(
   GIT_SHALLOW TRUE
 )
 
-fetchcontent_declare(
+if(EDITOR)
+  fetchcontent_declare(
   nfd
   GIT_REPOSITORY https://github.com/btzy/nativefiledialog-extended.git
   GIT_TAG master
@@ -43,33 +48,52 @@ fetchcontent_declare(
   GIT_SUBMODULES_RECURSE TRUE
 )
 
-fetchcontent_makeavailable(imgui rlimgui json raylib nfd)
+  fetchcontent_makeavailable(imgui rlimgui nfd)
+endif()
 
-file(GLOB IMGUI_SOURCES CONFIGURE_DEPENDS ${imgui_SOURCE_DIR}/*.cpp)
+fetchcontent_makeavailable(json raylib)
 
-add_library(rlimgui_lib STATIC
+if(EDITOR)
+  file(GLOB IMGUI_SOURCES CONFIGURE_DEPENDS ${imgui_SOURCE_DIR}/*.cpp)
+
+  add_library(rlimgui_lib STATIC
 ${IMGUI_SOURCES}
 ${imgui_SOURCE_DIR}/misc/cpp/imgui_stdlib.cpp
 ${rlimgui_SOURCE_DIR}/rlImGui.cpp
 )
 
-target_include_directories(rlimgui_lib PUBLIC
+  target_include_directories(rlimgui_lib PUBLIC
 ${imgui_SOURCE_DIR}
 ${rlimgui_SOURCE_DIR}
 ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
 
-target_link_libraries(rlimgui_lib PUBLIC raylib)
+  target_link_libraries(rlimgui_lib PUBLIC raylib)
 
-file(GLOB_RECURSE GAME_SOURCES CONFIGURE_DEPENDS ${CMAKE_SOURCE_DIR}/src/*.cpp)
+endif()
 
-add_executable(${PROJECT_NAME} ${GAME_SOURCES})
+file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS ${CMAKE_SOURCE_DIR}/src/*.cpp)
+
+if(EDITOR)
+  add_executable(${PROJECT_NAME} ${SOURCES})
+endif()
+
+if(NOT EDITOR)
+  add_library(${PROJECT_NAME} ${SOURCES})
+endif()
+
+if(EDITOR)
+
+  target_link_libraries(${PROJECT_NAME} PRIVATE
+rlimgui_lib
+nfd
+)
+
+endif()
 
 target_link_libraries(${PROJECT_NAME} PRIVATE
 raylib
-rlimgui_lib
 nlohmann_json::nlohmann_json
-nfd
 )
 
 option(ENABLE_SANITIZERS "Enable AddressSanitizer and UBSan" OFF)
