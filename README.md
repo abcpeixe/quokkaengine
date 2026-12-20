@@ -25,6 +25,7 @@ editor = editor + runtime + game
 game é um jogo real do core e fica fora da pasta da core
 
 # roadmap
+- Fazer o editor criar o cmakelists.txt de jogo + um src/main.cpp minimo na pasta do projeto toda vez que cria um novo projeto (que nem ele cria o projects.json)
 - Salvar a pasta de projetos no settings.cfg na raiz da engine
 - Implementar serialização e deserialização das cenas em json (persistencia de cenas)
 - Falta dar pra setar a cena inicial do jogo no editor (vem depois da serialização de cenas)
