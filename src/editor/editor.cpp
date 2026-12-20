@@ -8,9 +8,9 @@
 #include "editor/project_manager/project_manager.h"
 #include "imgui.h"
 #include "imgui_internal.h"
+#include "misc/cpp/imgui_stdlib.h"
 #include "raylib.h"
 #include "rlImGui.h"
-#include <algorithm>
 #include <optional>
 #include <string>
 
@@ -18,6 +18,13 @@ using json = nlohmann::json;
 
 Editor::Editor(Scene firstOpenScene)
     : openScene(std::move(firstOpenScene)), projectManager() {}
+
+static void DrawInspector(Node *&selected) {
+  ImGui::PushItemWidth(-1);
+  ImGui::InputText(" ", &selected->name);
+  ImGui::PopItemWidth();
+  ImGui::Separator();
+}
 
 static void DrawSceneTreeNode(Node &node, Node *&selected) {
   const auto &children = node.GetChildren();
@@ -65,14 +72,15 @@ void Editor::Draw(Viewport &viewport, Input &input, Runtime &runtime,
       ImGui::DockBuilderSplitNode(dock_id_left, ImGuiDir_Up, 0.50f,
                                   &dock_id_left_top, &dock_id_left_bottom);
       ImGui::DockBuilderDockWindow("Game", dock_id_main);
-      ImGui::DockBuilderDockWindow("Properties", dock_id_left_bottom);
+      ImGui::DockBuilderDockWindow("Inspector", dock_id_left_bottom);
       ImGui::DockBuilderDockWindow("Scene", dock_id_left_bottom);
       ImGui::DockBuilderFinish(dockId);
     }
     ImGui::DockSpaceOverViewport(dockId, igViewport,
                                  ImGuiDockNodeFlags_PassthruCentralNode);
 
-    ImGui::Begin("Properties");
+    ImGui::Begin("Inspector");
+    DrawInspector(selectedNode);
     ImGui::End();
 
     ImGui::Begin("Game");
@@ -110,8 +118,7 @@ void Editor::Draw(Viewport &viewport, Input &input, Runtime &runtime,
     std::string exePath = GetApplicationDirectory();
     std::string path = exePath + "settings.cfg";
     fin.open(path.c_str());
-    if(bool(fin) == true && projectManager.projectsFolder.empty())
-    {
+    if (bool(fin) == true && projectManager.projectsFolder.empty()) {
       std::ifstream f(path);
       json data = json::parse(f);
       projectManager.SetProjectsFolder(data["path"].get<std::string>());
@@ -122,8 +129,8 @@ void Editor::Draw(Viewport &viewport, Input &input, Runtime &runtime,
       if (ImGui::Button("Choose the projects folder")) {
         std::optional<std::string> result = FileDialog::SelectFolder();
         if (result.has_value()) {
-          //cria settings.cfg
-          json cfgObj = { {"path", *result} };
+          // cria settings.cfg
+          json cfgObj = {{"path", *result}};
           std::ofstream file(std::filesystem::u8path(exePath) / "settings.cfg");
           file << cfgObj;
           file.close();
