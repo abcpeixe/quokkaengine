@@ -14,6 +14,8 @@
 #include <optional>
 #include <string>
 
+using json = nlohmann::json;
+
 Editor::Editor(Scene firstOpenScene)
     : openScene(std::move(firstOpenScene)), projectManager() {}
 
@@ -104,10 +106,28 @@ void Editor::Draw(Viewport &viewport, Input &input, Runtime &runtime,
 
     ImGui::Begin("Projects", nullptr);
 
+    std::ifstream fin;
+    std::string exePath = GetApplicationDirectory();
+    std::string path = exePath + "settings.cfg";
+    fin.open(path.c_str());
+    if(bool(fin) == true && projectManager.projectsFolder.empty())
+    {
+      std::ifstream f(path);
+      json data = json::parse(f);
+      projectManager.SetProjectsFolder(data["path"].get<std::string>());
+      projectManager.ParseProjects();
+    }
+
     if (projectManager.projectsFolder.empty()) {
       if (ImGui::Button("Choose the projects folder")) {
         std::optional<std::string> result = FileDialog::SelectFolder();
         if (result.has_value()) {
+          //cria settings.cfg
+          json cfgObj = { {"path", *result} };
+          std::ofstream file(std::filesystem::u8path(exePath) / "settings.cfg");
+          file << cfgObj;
+          file.close();
+
           projectManager.SetProjectsFolder(*result);
           projectManager.ParseProjects();
         }

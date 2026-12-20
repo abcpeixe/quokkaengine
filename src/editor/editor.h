@@ -12,6 +12,7 @@
 #include <ostream>
 #include <raylib.h>
 #include <string>
+#include <fstream>
 
 class Editor {
 public:
