@@ -1,6 +1,6 @@
 #pragma once
 #include "core/input/input.h"
-#include "core/scene.h"
+#include "core/resources/scene.h"
 
 class Runtime {
 public:

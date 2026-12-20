@@ -1,10 +1,10 @@
 #pragma once
 #include "core/input/input.h"
 #include "core/nodes/viewport.h"
-#include "core/scene.h"
+#include "core/resources/scene.h"
+#include "core/runtime/runtime.h"
 #include "project_manager/project.h"
 #include "project_manager/project_manager.h"
-#include "runtime/runtime.h"
 #include <iostream>
 #include <optional>
 #include <ostream>

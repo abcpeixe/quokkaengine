@@ -2,10 +2,10 @@
 #include "core/nodes/raycasting_camera.h"
 #include "core/nodes/viewport.h"
 #include "core/resources/map_2d.h"
-#include "core/scene.h"
+#include "core/resources/scene.h"
+#include "core/runtime/runtime.h"
 #include "editor/editor.h"
 #include "raylib.h"
-#include "runtime/runtime.h"
 #include <imgui.h>
 #include <memory>
 #include <raylib.h>

@@ -1,13 +1,13 @@
 #include "editor/editor.h"
 #include "core/input/input.h"
 #include "core/nodes/viewport.h"
-#include "core/scene.h"
+#include "core/resources/scene.h"
+#include "core/runtime/runtime.h"
 #include "editor/core/file_dialog.h"
 #include "imgui.h"
 #include "imgui_internal.h"
 #include "raylib.h"
 #include "rlImGui.h"
-#include "runtime/runtime.h"
 #include <optional>
 #include <string>
 

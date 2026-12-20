@@ -1,4 +1,4 @@
-#include "runtime/runtime.h"
+#include "core/runtime/runtime.h"
 #include "core/input/input.h"
 
 void Runtime::Start(const Scene &scene) { runtimeScene = scene.GetRoot(); }
