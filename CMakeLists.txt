@@ -25,6 +25,14 @@ if(EDITOR)
   GIT_TAG main
   GIT_SHALLOW TRUE
 )
+
+  fetchcontent_declare(
+  nfd
+  GIT_REPOSITORY https://github.com/btzy/nativefiledialog-extended.git
+  GIT_TAG master
+  GIT_SHALLOW TRUE
+  GIT_SUBMODULES_RECURSE TRUE
+  )
 endif()
 
 fetchcontent_declare(
@@ -39,19 +47,18 @@ fetchcontent_declare(
   DOWNLOAD_EXTRACT_TIMESTAMP TRUE
 )
 
-if(EDITOR)
-  fetchcontent_declare(
-  nfd
-  GIT_REPOSITORY https://github.com/btzy/nativefiledialog-extended.git
-  GIT_TAG master
+fetchcontent_declare(
+  SDL3
+  GIT_REPOSITORY https://github.com/libsdl-org/SDL.git
+  GIT_TAG release-3.2.18
   GIT_SHALLOW TRUE
-  GIT_SUBMODULES_RECURSE TRUE
 )
 
+if(EDITOR)
   fetchcontent_makeavailable(imgui rlimgui nfd)
 endif()
 
-fetchcontent_makeavailable(json raylib)
+fetchcontent_makeavailable(json raylib SDL3)
 
 if(EDITOR)
   file(GLOB IMGUI_SOURCES CONFIGURE_DEPENDS ${imgui_SOURCE_DIR}/*.cpp)
@@ -100,6 +107,7 @@ endif()
 target_link_libraries(${PROJECT_NAME} PRIVATE
 raylib
 nlohmann_json::nlohmann_json
+SDL3::SDL3
 )
 
 option(ENABLE_SANITIZERS "Enable AddressSanitizer and UBSan" OFF)
