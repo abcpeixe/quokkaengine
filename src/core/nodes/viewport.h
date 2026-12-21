@@ -13,7 +13,8 @@ public:
 
   Color backgroundColor = DARKGRAY;
 
-  void DrawTree() override;
+  void BeginRenderView();
+  void EndRenderView();
 
   void Unload();
 

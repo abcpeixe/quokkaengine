@@ -51,8 +51,8 @@ static void DrawSceneTreeNode(Node &node, Node *&selected) {
   }
 }
 
-void Editor::Draw(Viewport &viewport, Input &input, Runtime &runtime,
-                  Scene &scene) {
+void Editor::Draw(float delta, Input &input, Runtime &runtime, Scene &scene,
+                  Viewport &viewport) {
 
   if (currentProject) {
     ImGuiViewport *igViewport =
@@ -86,7 +86,7 @@ void Editor::Draw(Viewport &viewport, Input &input, Runtime &runtime,
     ImGui::Begin("Game");
     if (input.IsActionJustPressed("PlayGame")) {
       gameRunning = true;
-      runtime.Start(scene);
+      runtime.Start(scene, viewport);
     }
     if (input.IsActionJustPressed("StopRuntime")) {
       gameRunning = false;
@@ -94,12 +94,9 @@ void Editor::Draw(Viewport &viewport, Input &input, Runtime &runtime,
       ShowCursor();
     }
     if (gameRunning) {
-      runtime.Run(GetFrameTime());
       ImVec2 avail = ImGui::GetWindowSize();
-      if (avail.x > 0 && avail.y > 0) {
-        viewport.Resize((int)avail.x, (int)avail.y);
-        rlImGuiImageRenderTextureFit(&viewport.GetRenderTexture(), true);
-      }
+      RenderTexture2D texture = runtime.RunEditor(delta, avail.x, avail.y);
+      rlImGuiImageRenderTextureFit(&texture, true);
       if (ImGui::IsWindowFocused()) {
         DisableCursor();
       }

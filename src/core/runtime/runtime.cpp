@@ -1,8 +1,12 @@
 #include "core/runtime/runtime.h"
 #include "core/input/input.h"
+#include "core/nodes/viewport.h"
 #include "raylib.h"
 
-void Runtime::Start(const Scene &scene) { runtimeScene = scene.GetRoot(); }
+void Runtime::Start(const Scene &scene, Viewport &viewport) {
+  runtimeScene = scene.GetRoot();
+  mainView = &viewport;
+}
 
 void Runtime::BeginWindow(int width, int height, std::string title,
                           int targetFPS) {
@@ -11,11 +15,26 @@ void Runtime::BeginWindow(int width, int height, std::string title,
   SetExitKey(KEY_NULL);
 }
 
-void Runtime::Run(float delta) {
+void Runtime::Run() {
+  float delta = GetFrameTime();
+  ClearBackground(DARKGRAY);
   input.Update();
-  runtimeScene->UpdateTree(delta);
-  runtimeScene->DrawTree();
   runtimeScene->InputUpdateTree(input);
+  runtimeScene->UpdateTree(delta);
+  BeginDrawing();
+  runtimeScene->DrawTree();
+  EndDrawing();
 };
+
+RenderTexture2D Runtime::RunEditor(float delta, int viewX, int viewY) {
+  input.Update();
+  runtimeScene->InputUpdateTree(input);
+  runtimeScene->UpdateTree(delta);
+  mainView->Resize(viewX, viewY);
+  mainView->BeginRenderView();
+  runtimeScene->DrawTree();
+  mainView->EndRenderView();
+  return mainView->GetRenderTexture();
+}
 
 void Runtime::Shutdown() {}

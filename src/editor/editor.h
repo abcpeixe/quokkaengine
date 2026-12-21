@@ -21,7 +21,8 @@ public:
   Scene openScene;
   Node *selectedNode = openScene.root.get();
 
-  void Draw(Viewport &viewport, Input &input, Runtime &runtime, Scene &scene);
+  void Draw(float delta, Input &input, Runtime &runtime, Scene &scene,
+            Viewport &viewport);
   bool OpenProject(const std::string &name);
   void PlayProject() { std::cout << projectName << std::endl; };
   ~Editor();

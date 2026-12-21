@@ -48,7 +48,7 @@ void RunEditor() {
     BeginDrawing();
     ClearBackground(DARKGRAY);
     rlImGuiBegin();
-    editor.Draw(*viewport, editorInput, runtime, editor.GetOpenScene());
+    editor.Draw(delta, editorInput, runtime, editor.GetOpenScene(), *viewport);
     rlImGuiEnd();
     EndDrawing();
   };

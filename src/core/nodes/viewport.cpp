@@ -24,18 +24,15 @@ void Viewport::Resize(int w, int h) {
   initialized = true;
 }
 
-void Viewport::DrawTree() {
+void Viewport::BeginRenderView() {
   if (!initialized)
     return;
 
   BeginTextureMode(renderTexture);
-
-  ClearBackground(backgroundColor);
-
-  Node2D::DrawTree();
-
-  EndTextureMode();
+  ClearBackground(DARKGRAY);
 }
+
+void Viewport::EndRenderView() { EndTextureMode(); }
 
 void Viewport::Unload() {
   if (!initialized)
