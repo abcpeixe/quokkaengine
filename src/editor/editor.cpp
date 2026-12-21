@@ -63,17 +63,27 @@ void Editor::Draw(float delta, Input &input, Runtime &runtime, Scene &scene,
     if (ImGui::DockBuilderGetNode(dockId) == nullptr) {
       ImGui::DockBuilderAddNode(dockId, ImGuiDockNodeFlags_DockSpace);
       ImGui::DockBuilderSetNodeSize(dockId, igViewport->Size);
-      ImGuiID dock_id_left = 0;
+
       ImGuiID dock_id_main = dockId;
-      ImGui::DockBuilderSplitNode(dock_id_main, ImGuiDir_Left, 0.20f,
-                                  &dock_id_left, &dock_id_main);
+      ImGuiID dock_id_left = 0;
       ImGuiID dock_id_left_top = 0;
       ImGuiID dock_id_left_bottom = 0;
+      ImGuiID dock_id_bottom = 0;
+
+      ImGui::DockBuilderSplitNode(dock_id_main, ImGuiDir_Left, 0.20f,
+                                  &dock_id_left, &dock_id_main);
       ImGui::DockBuilderSplitNode(dock_id_left, ImGuiDir_Up, 0.50f,
                                   &dock_id_left_top, &dock_id_left_bottom);
+      ImGui::DockBuilderSplitNode(dock_id_main, ImGuiDir_Down, 0.30f,
+                                  &dock_id_bottom, &dock_id_main);
+
       ImGui::DockBuilderDockWindow("Game", dock_id_main);
-      ImGui::DockBuilderDockWindow("Inspector", dock_id_left_bottom);
+      ImGui::DockBuilderDockWindow("Inspector", dock_id_left_top);
       ImGui::DockBuilderDockWindow("Scene", dock_id_left_bottom);
+      ImGui::DockBuilderDockWindow("FileSystem", dock_id_bottom);
+      ImGui::DockBuilderDockWindow("Terminal", dock_id_bottom);
+      ImGui::DockBuilderDockWindow("Project", dock_id_bottom);
+
       ImGui::DockBuilderFinish(dockId);
     }
     ImGui::DockSpaceOverViewport(dockId, igViewport,
@@ -83,28 +93,54 @@ void Editor::Draw(float delta, Input &input, Runtime &runtime, Scene &scene,
     DrawInspector(selectedNode);
     ImGui::End();
 
+    // o jogo crasha se rodar sem embedded porque a raylib só suporta uma janela
+    // por processo mas a lógica já está aqui, mais pra frente substituir por
+    // opengl e sdl
     ImGui::Begin("Game");
     if (input.IsActionJustPressed("PlayGame")) {
-      gameRunning = true;
-      runtime.Start(scene, viewport);
+      if (runEmbedded) {
+        gameRunning = true;
+        runtime.Start(scene, viewport);
+      } else {
+        gameRunning = true;
+        runtime.BeginWindow(800, 600, projectName, 60);
+      }
     }
     if (input.IsActionJustPressed("StopRuntime")) {
-      gameRunning = false;
-      runtime.Shutdown();
-      ShowCursor();
+      if (runEmbedded) {
+        gameRunning = false;
+        ShowCursor();
+      }
     }
     if (gameRunning) {
-      ImVec2 avail = ImGui::GetWindowSize();
-      RenderTexture2D texture = runtime.RunEditor(delta, avail.x, avail.y);
-      rlImGuiImageRenderTextureFit(&texture, true);
-      if (ImGui::IsWindowFocused()) {
-        DisableCursor();
+      if (runEmbedded) {
+        ImVec2 avail = ImGui::GetWindowSize();
+        RenderTexture2D texture = runtime.RunEmbedded(delta, avail.x, avail.y);
+        rlImGuiImageRenderTextureFit(&texture, true);
+        if (ImGui::IsWindowFocused()) {
+          DisableCursor();
+        }
+      } else {
+        runtime.Run();
       }
     }
     ImGui::End();
 
     ImGui::Begin("Scene");
     DrawSceneTreeNode(*openScene.root, selectedNode);
+    ImGui::End();
+
+    if (ImGui::Begin("FileSystem")) {
+    };
+    ImGui::End();
+
+    if (ImGui::Begin("Terminal")) {
+    };
+    ImGui::End();
+
+    if (ImGui::Begin("Project")) {
+      ImGui::Checkbox("Run embedded", &runEmbedded);
+    };
     ImGui::End();
 
   } else {

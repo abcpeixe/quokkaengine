@@ -32,6 +32,8 @@ public:
   Scene &GetOpenScene() { return openScene; }
 
 private:
+  bool runEmbedded = true;
+
   ProjectManager projectManager;
 
   std::optional<Project> currentProject;

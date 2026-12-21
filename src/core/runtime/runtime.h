@@ -11,7 +11,7 @@ public:
   void Start(const Scene &scene, Viewport &viewport);
   void BeginWindow(int width, int height, std::string title, int targetFPS);
   void Run();
-  RenderTexture2D RunEditor(float delta, int viewX, int viewY);
+  RenderTexture2D RunEmbedded(float delta, int viewX, int viewY);
   void Shutdown();
   Node *runtimeScene = nullptr;
   Viewport *mainView = nullptr;

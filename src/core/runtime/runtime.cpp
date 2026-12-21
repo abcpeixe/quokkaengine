@@ -27,7 +27,7 @@ void Runtime::Run() {
   EndDrawing();
 };
 
-RenderTexture2D Runtime::RunEditor(float delta, int viewX, int viewY) {
+RenderTexture2D Runtime::RunEmbedded(float delta, int viewX, int viewY) {
   input.Update();
   runtimeScene->InputUpdateTree(input);
   runtimeScene->UpdateTree(delta);
@@ -38,4 +38,4 @@ RenderTexture2D Runtime::RunEditor(float delta, int viewX, int viewY) {
   return mainView->GetRenderTexture();
 }
 
-void Runtime::Shutdown() {}
+void Runtime::Shutdown() { CloseWindow(); }
