@@ -168,23 +168,7 @@ void Editor::Draw(float delta, Input &input, Runtime &runtime, Scene &scene,
 
         ImGui::Spacing();
       }
-    } else {
-      if (ImGui::Button("Exit Project")) {
-        projectManager.CleanCurrentProject();
-        currentProject = std::nullopt;
-      }
-      if (ImGui::Button("Save Project")) {
-        projectManager.SaveProject();
-      }
-      if (ImGui::Button("Delete Project")) {
-        int id = projectManager.getCurrentProject().value().GetId();
-        projectManager.DeleteProject(id);
-        // std::cout << "ID EDITOR dlte:" << id << "\n";
-        projectManager.CleanCurrentProject();
-        currentProject = std::nullopt;
-      }
     }
-
     ImGui::End();
   }
 }
