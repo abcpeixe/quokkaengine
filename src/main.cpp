@@ -41,14 +41,14 @@ void RunEditor() {
   rlImGuiSetup(true);
   ImGui::GetIO().ConfigFlags |= ImGuiConfigFlags_DockingEnable;
   Editor editor(std::move(mainScene));
-  Input input;
+  Input editorInput;
   while (!WindowShouldClose()) {
-    input.Update();
+    editorInput.Update();
     float delta = GetFrameTime();
     BeginDrawing();
     ClearBackground(DARKGRAY);
     rlImGuiBegin();
-    editor.Draw(*viewport, input, runtime, editor.GetOpenScene());
+    editor.Draw(*viewport, editorInput, runtime, editor.GetOpenScene());
     rlImGuiEnd();
     EndDrawing();
   };
