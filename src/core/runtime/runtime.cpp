@@ -13,6 +13,7 @@ void Runtime::BeginWindow(int width, int height, std::string title,
   InitWindow(width, height, title.c_str());
   SetTargetFPS(targetFPS);
   SetExitKey(KEY_NULL);
+  mainView->StartView(width, height, DARKGRAY);
 }
 
 void Runtime::Run() {
